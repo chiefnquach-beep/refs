@@ -1,6 +1,6 @@
 # 00. Shared rules
 
-Everything here applies to all seven systems. Where a system file says something different, this file wins.
+Everything here applies to all eight systems. Where a system file says something different, this file wins.
 
 ## 1. The one principle
 
@@ -60,11 +60,11 @@ The prototype has one creator view and one team view. Production needs the team 
 
 | Permission | Allows |
 |---|---|
-| Creator | Their own dashboard, earnings, claims, saved address, kit downloads. Nothing about other creators. |
-| Team | Roster, quests, reviews, broadcasts, agent knowledge, prize queue without addresses. |
+| Creator | Their own dashboard, earnings, claims, saved address, kit downloads, permissions and consent records. Nothing about other creators. |
+| Team | Roster, quests, reviews, broadcasts, agent knowledge, prize queue without addresses, content rules, formats, platforms. |
 | Team, fulfillment | Everything in Team, plus shipping addresses, stock and prize orders. |
 | Team, payouts | Everything in Team, plus payout runs and ledger adjustments. |
-| Team, admin | Everything, plus settings and permissions. |
+| Team, admin | Everything, plus settings and permissions, terms and opt-ins. |
 
 Use the roles and permission system REFS already has. Add these as permissions inside it. Ship the fulfillment, payouts and admin permissions granted to no one; an existing REFS administrator assigns them in the admin screen.
 
@@ -105,6 +105,10 @@ These are new. Add them to Settings.
 | Profile badges, phase 2 | off | 6 |
 | Kit file size limit | 25 MB | 7 |
 | Days a replaced kit file is kept | 30 | 7 |
+| Accept links from other platforms | on | 8 |
+| Show post stats | off | 8 |
+| Videos per campaign requirement | 12 | 8 |
+| Kit file size limit for the clip library group | 500 MB | 8 |
 
 ## 7. Events between systems
 
@@ -122,6 +126,8 @@ Systems talk to each other through these events. Use whatever REFS already uses 
 | Prize claimed | The dashboard (build spec 6) | Address requested if the prize ships (file 4). A unit is reserved (file 5). |
 | Payout sent or failed | 3 | Ledger rows marked. Creator notified. |
 | Kit file added or replaced | 7 | Program change log line. Support agent answer updates. |
+| Terms version published, or opt-in activated or given new text | 8 | Consent prompt and inbox message for every creator. Change log line. |
+| Content rule or format changed | 8 | Quest window rules, kit "What a post needs" slot and support agent answer update. Change log line. |
 
 ## 8. Messages to creators
 
@@ -134,6 +140,7 @@ All messages use the inbox the HUD already has (build spec section 7.1): a type,
 | A payout is sent | payout | normal | "Payout sent" |
 | A payout fails | warning | high | "Payout could not be sent" |
 | Stripe needs something from the creator | warning | high | "Stripe needs an update" |
+| Terms published, or an opt-in activated or given new text | announce | normal | "Review your REFS creator terms" |
 
 Message limits in the build spec (one full-screen window per visit, two banners on open) apply to these as well. Do not send a message per ledger row. A creator with hundreds of referred users would be buried; the Earnings page is where rows are read.
 
@@ -151,3 +158,4 @@ The dashboard has a support agent ("Ask REFS") that answers from a knowledge bas
 - A creator who unlocks a prize gives an address in a form, the team sees it in one queue, and stock is correct afterwards.
 - A creator's rank and prestige star show on their REFS profile.
 - Creators can download the brand files the team has uploaded, and nothing shows for a file that has not been uploaded.
+- A creator can submit clips as campaign videos, and every terms acceptance and opt-in is on record with the version they saw.

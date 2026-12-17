@@ -2,7 +2,7 @@
 
 This is the approved clickable prototype of the creator affiliate dashboard, the written spec, and the checks the real build has to pass. The prototype is a design and rules reference. It is not production code.
 
-It also holds build instructions for the seven systems REFS needs before the program can launch (referral tracking, billing data, Stripe payouts, shipping details, prize ordering and stock, profile badges, and the creator asset kit). They are written to be read and carried out by a coding agent working in the REFS codebase. Everything in this package is for the people building it. Business decisions, purchasing, policy and finance are kept in a separate pack.
+It also holds build instructions for the eight systems REFS needs before the program can launch (referral tracking, billing data, Stripe payouts, shipping details, prize ordering and stock, profile badges, the creator asset kit, and content, clips and consent). They are written to be read and carried out by a coding agent working in the REFS codebase. Everything in this package is for the people building it. Business decisions, purchasing, policy and finance are kept in a separate pack.
 
 **Start with `AGENTS.md`.**
 
@@ -12,7 +12,7 @@ It also holds build instructions for the seven systems REFS needs before the pro
 |---|---|
 | `AGENTS.md` | Entry point for a coding agent: what to build, in what order, and the rules that apply throughout. |
 | `build/00-shared-rules.md` | Vocabulary, settings, money and date conventions, permissions. |
-| `build/01` to `build/07` | One instruction file per system: data, rules, operations, screens, edge cases, acceptance checks. |
+| `build/01` to `build/08` | One instruction file per system: data, rules, operations, screens, edge cases, acceptance checks. |
 | `REFS_Creator_HUD_v5.html` | The prototype. One file, no server, no build step. All data is example data kept in the browser. |
 | `docs/REFS Creator HUD v5 Build Spec.docx` | The program spec for the dashboard: screens, progression rules, money rules, data model, settings, acceptance tests, build order. |
 | `config/default-config.json` | Every program setting at its default: campaign, XP values, rank levels, retained-user minimums, rev share, month-1 split, notification limits. |
