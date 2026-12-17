@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git branch*)",
+      "Bash(git switch -c *)",
+      "Bash(git checkout -b *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git fetch*)",
+      "Bash(git pull*)",
+      "Bash(node creator-program/tests/v5_regression.test.js*)",
+      "Bash(node tests/v5_regression.test.js*)"
+    ],
+    "ask": [
+      "Bash(git push*)",
+      "Bash(git * push*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(!./.env.example)",
+      "Bash(git push -f*)",
+      "Bash(git push *--force*)",
+      "Bash(git push * -f*)",
+      "Bash(git push -uf*)",
+      "Bash(git push -fu*)",
+      "Bash(git push * -uf*)",
+      "Bash(git push * -fu*)",
+      "Bash(git push * +*)",
+      "Bash(git * push *--force*)",
+      "Bash(git * push -f*)",
+      "Bash(git * push * -f*)",
+      "Bash(git * push * +*)",
+      "Bash(git * push -uf*)",
+      "Bash(git * push -fu*)",
+      "Bash(git * push * -uf*)",
+      "Bash(git * push * -fu*)"
+    ]
+  }
+}
