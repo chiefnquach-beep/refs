@@ -1,6 +1,6 @@
 # Creator Program v6: what changed and why
 
-v6 adds one system to the build package: `build/08-content-and-consent.md`. Files 01 to 07, the prototype, the config, the build spec and the 198 checks are unchanged. If you have started on v5, keep going; 08 builds after 07. It touches a few things you may already have built, listed under "What 08 changes in work already built". v5 is git tag `creator-program-v5` in this repo.
+v6 adds one system to the build package: `build/08-content-and-consent.md`. Files 01 to 07, the prototype, the config, the build spec and the 198 checks are unchanged. If you have started on v5, keep going; 08 builds after 07. It touches a few things you may already have built, listed under "What 08 changes in work already built". v5 is commit `c59063a` on `main`; reverting the v6 merge commit returns the package to v5.
 
 ## What changed
 
