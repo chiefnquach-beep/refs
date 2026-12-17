@@ -70,14 +70,14 @@ Money moves in two steps: REFS transfers from its Stripe balance to the creator'
 
 ## Rules: which payout a row lands in
 
-These six rules are the approved behaviour. The prototype's `payoutFor` function implements them and the worked examples below were run against it.
+These six rules are the approved behaviour. In one line: cleared money pays on the earliest payout date the creator has qualified for, in the campaign it was earned in or any campaign after it.
 
-1. A row belongs to the campaign that was running on its earned-on date. If no campaign was running that day, it belongs to the next one to start.
+1. A row belongs to the campaign that was running on its earned-on date. If no campaign was running that day, it belongs to the next one to start. This sets which campaign total it counts in and the first campaign whose payout dates it can use.
 2. A row is payable from its clears-on date. Second parts of month 1, quest cash, reversals and adjustments have no hold, so they clear the day they are created.
-3. The row goes into its own campaign's first payout date that is on or after the day it clears, provided the creator had qualified for that campaign on or before that payout date.
-4. If its own campaign has no such date (the creator did not qualify, or the row cleared after the last date), try the next campaign with the same test, and so on up to the current campaign.
-5. In the current campaign, a payout date that is today or later accepts the row even if the creator has not qualified yet. The creator sees it against that date, marked locked.
-6. If no date accepts it, the row waits for the next campaign.
+3. The row's possible dates are every payout date of its own campaign and of every campaign after it, up to the current one, that falls on or after the day it clears.
+4. A possible date is open to the row if the creator had qualified for that date's campaign on or before that date. The row goes into the earliest open date.
+5. If no date is open, the row goes against the current campaign's first payout date that is today or later and on or after the day it clears, and the creator sees it there marked locked. Because this is worked out again each time, the row moves to an earlier date as soon as one opens.
+6. If no date takes it, the row waits for the next campaign.
 
 A campaign with no requirements counts every creator as qualified from its start date.
 
@@ -149,17 +149,20 @@ Three monthly campaigns in 2027, hold 30 days.
 | # | Row | Earned | Clears | Creator qualified for | Lands in |
 |---|---|---|---|---|---|
 | 1 | Quest cash | Jan 12 | Jan 12 | January, on Jan 20 | Jan 31 |
-| 2 | Commission | Jan 5 | Feb 4 | January, on Jan 20 | Mar 2 |
-| 3 | Commission | Jan 31 | Mar 2 | January, on Jan 20 | Mar 2 |
-| 4 | Commission | Jan 5 | Feb 4 | February only, on Feb 15 | Feb 28 |
-| 5 | Commission | Jan 5 | Feb 4 | March only, on Mar 10 | Mar 31 |
-| 6 | Commission | Feb 20 | Mar 22 | February, on Feb 15 | Mar 30 |
-| 7 | Commission | Feb 28 | Mar 30 | February, on Feb 15 | Mar 30 |
-| 8 | Second part of month 1 | Mar 5 | Mar 5 | January only | Mar 31, shown locked. If they never qualify for March it moves to the next campaign. |
-| 9 | Commission | Feb 3 | Mar 5 | January and March (Mar 10), not February | Mar 31 |
-| 10 | Quest cash | Jan 25 | Jan 25 | February only, on Feb 15 | Feb 28 |
+| 2 | Commission | Jan 5 | Feb 4 | January only, on Jan 20 | Mar 2 |
+| 3 | Commission | Jan 5 | Feb 4 | January (Jan 20) and February (Feb 15) | Feb 28 |
+| 4 | Commission | Jan 31 | Mar 2 | January only, on Jan 20 | Mar 2 |
+| 5 | Commission | Jan 5 | Feb 4 | February only, on Feb 15 | Feb 28 |
+| 6 | Commission | Jan 5 | Feb 4 | March only, on Mar 10 | Mar 31 |
+| 7 | Commission | Feb 20 | Mar 22 | February, on Feb 15 | Mar 30 |
+| 8 | Commission | Feb 28 | Mar 30 | February, on Feb 15 | Mar 30 |
+| 9 | Second part of month 1 | Mar 5 | Mar 5 | January only | Mar 31, shown locked. If they never qualify for March it moves to the next campaign. |
+| 10 | Commission | Feb 3 | Mar 5 | January and March (Mar 10), not February | Mar 31 |
+| 11 | Quest cash | Jan 25 | Jan 25 | February only, on Feb 15 | Feb 28 |
 
-Compare rows 2 and 4. Both are the same payment. The creator who qualified in January is paid on March 2, January's second date. The creator who missed January and qualified in February is paid on February 28. That is how the approved rules work. It is intended. Do not change the rules to even it out.
+Today is Mar 15 in rows 1 to 11, and March is the current campaign.
+
+Compare rows 2, 3 and 5: the same payment. A creator who qualified for January and February is paid on Feb 28, the earliest date open to them. One who qualified for January only waits for January's own second date, Mar 2. One who missed January and qualified for February is paid on Feb 28. Nobody who qualified on time waits longer than someone who did not.
 
 ## Edge cases
 
@@ -184,24 +187,25 @@ Compare rows 2 and 4. Both are the same payment. The creator who qualified in Ja
 
 ## Acceptance checks
 
-1. Each row in the worked examples lands on the date in the table, for the qualification dates given.
+1. Each row in the worked examples lands on the date in the table, for the qualification dates given, with today as Mar 15.
 2. A row that clears on a payout date is in that date's batch. A row that clears the day after is not.
 3. A creator who has not qualified sees current-campaign money against the coming payout date, marked locked, and is not in the batch on that date.
 4. A creator who qualifies after a missed date is paid everything that was held, on the first payout date after they qualify.
-5. A batch cannot be sent without approval, and approval needs the payouts permission.
-6. Approval is blocked when REFS's Stripe balance is under the batch total.
-7. Sending a batch twice, or retrying an item, produces one transfer per creator.
-8. A creator whose Stripe account is not `ready` is skipped with that reason and is paid in the next run after it becomes `ready`.
-9. A creator under the payout minimum is skipped and their rows carry forward. With the minimum at $0 no one is skipped for this reason.
-10. A creator whose rows sum to a negative amount is skipped. The negative reduces their next payout.
-11. Quest cash for a creator with no retained users is never in a batch. After their first retained user it is in the next one they qualify for.
-12. A failed transfer leaves its rows unpaid, shows the reason to the team, and notifies the creator.
-13. After a batch is sent, each paid row carries its payout, the creator's "paid out" rises by the item amount, and the four money identities in file 2 still hold.
-14. The first payout a creator receives unlocks "Payday". Connecting Stripe unlocks "Ready to Get Paid".
-15. No REFS table, log or screen contains a bank account number, tax ID or tax form.
-16. A creator returning from Stripe before finishing is `in progress`, not `ready`.
-17. In test mode, a full run (draft, approve, transfer, row stamping, notification) completes against Stripe test accounts.
-18. With the live payouts switch off and live keys present, approving a batch sends nothing and says why.
+5. A row from a campaign the creator qualified for is paid on a later campaign's date when that date is earlier and the creator qualified for that campaign too (worked example, row 3).
+6. A batch cannot be sent without approval, and approval needs the payouts permission.
+7. Approval is blocked when REFS's Stripe balance is under the batch total.
+8. Sending a batch twice, or retrying an item, produces one transfer per creator.
+9. A creator whose Stripe account is not `ready` is skipped with that reason and is paid in the next run after it becomes `ready`.
+10. A creator under the payout minimum is skipped and their rows carry forward. With the minimum at $0 no one is skipped for this reason.
+11. A creator whose rows sum to a negative amount is skipped. The negative reduces their next payout.
+12. Quest cash for a creator with no retained users is never in a batch. After their first retained user it is in the next one they qualify for.
+13. A failed transfer leaves its rows unpaid, shows the reason to the team, and notifies the creator.
+14. After a batch is sent, each paid row carries its payout, the creator's "paid out" rises by the item amount, and the four money identities in file 2 still hold.
+15. The first payout a creator receives unlocks "Payday". Connecting Stripe unlocks "Ready to Get Paid".
+16. No REFS table, log or screen contains a bank account number, tax ID or tax form.
+17. A creator returning from Stripe before finishing is `in progress`, not `ready`.
+18. In test mode, a full run (draft, approve, transfer, row stamping, notification) completes against Stripe test accounts.
+19. With the live payouts switch off and live keys present, approving a batch sends nothing and says why.
 
 ## What the support agent needs
 

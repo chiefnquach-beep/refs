@@ -65,6 +65,18 @@ If the dashboard is not yet built in the REFS codebase, build it in the order th
 
 **10. One system at a time.** Each system file has acceptance checks. Write an automated test for each one. A system is done when every check passes and the screens match the prototype's wording and style.
 
+## Where the prototype is behind these files
+
+Three rules were settled after the prototype was built. The prototype still shows the old behaviour. Build these files, not the prototype.
+
+| Rule | Prototype | Build |
+|---|---|---|
+| Which payout date cleared money lands in | Its own campaign's dates first; later campaigns only if none of those is open | The earliest open date in its own campaign or any later one (file 03) |
+| Annual plans | Not modelled | Spread across the year as 12 monthly instalments (file 02, Rule 16) |
+| Rate on each payment | The creator's current rate on every example payment | The rate in force on the day each payment was made (file 02, Rule 5) |
+
+All 198 prototype checks pass under both payout rules, because none of them tests a creator who qualified for two campaigns in a row. Use the worked examples in file 03 to test that case.
+
 ## What to hand back after each system
 
 A short report with four parts:
