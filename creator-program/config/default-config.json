@@ -1,0 +1,81 @@
+{
+  "campaign": {
+    "id": "cmp-2026-12-01",
+    "name": "December Campaign",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "paidOpen": "2027-01-01",
+    "payouts": [
+      "2026-12-31",
+      "2027-01-30"
+    ],
+    "holdDays": 30,
+    "status": "live",
+    "launchedTs": 1796995504251,
+    "notifyOnLaunch": true
+  },
+  "xp": {
+    "cap": 2,
+    "li": 0,
+    "paid": 50,
+    "curve": 50
+  },
+  "tiers": {
+    "bronze": 25,
+    "silver": 50,
+    "gold": 100,
+    "platinum": 250
+  },
+  "ranks": {
+    "E": 1,
+    "D": 5,
+    "C": 10,
+    "B": 20,
+    "A": 25,
+    "S": 50
+  },
+  "rankPaid": {
+    "D": 1,
+    "C": 10,
+    "B": 40,
+    "A": 100,
+    "S": 500
+  },
+  "bonusMinPaid": 1,
+  "m1": {
+    "upfront": 50,
+    "vestMonth": 3
+  },
+  "notif": {
+    "maxWindows": 1,
+    "burst": 2,
+    "audienceDaily": 2
+  },
+  "revShare": {
+    "tiers": [
+      {
+        "lv": 1,
+        "pct": 20
+      },
+      {
+        "lv": 10,
+        "pct": 23
+      },
+      {
+        "lv": 20,
+        "pct": 27
+      },
+      {
+        "lv": 25,
+        "pct": 30
+      },
+      {
+        "lv": 50,
+        "pct": 35
+      }
+    ]
+  },
+  "features": {
+    "cosmetics": false
+  }
+}

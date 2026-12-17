@@ -1,0 +1,510 @@
+{
+  "v": 11,
+  "seedAS": 1,
+  "seedConv": 1,
+  "seedGuide": 1,
+  "cfg": {
+    "campaign": {
+      "id": "cmp-2026-12-01",
+      "name": "December Campaign",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "paidOpen": "2027-01-01",
+      "payouts": [
+        "2026-12-31",
+        "2027-01-30"
+      ],
+      "holdDays": 30,
+      "status": "live",
+      "launchedTs": 1796995504251,
+      "notifyOnLaunch": true
+    },
+    "xp": {
+      "cap": 2,
+      "li": 0,
+      "paid": 50,
+      "curve": 50
+    },
+    "tiers": {
+      "bronze": 25,
+      "silver": 50,
+      "gold": 100,
+      "platinum": 250
+    },
+    "ranks": {
+      "E": 1,
+      "D": 5,
+      "C": 10,
+      "B": 20,
+      "A": 25,
+      "S": 50
+    },
+    "rankPaid": {
+      "D": 1,
+      "C": 10,
+      "B": 40,
+      "A": 100,
+      "S": 500
+    },
+    "bonusMinPaid": 1,
+    "m1": {
+      "upfront": 50,
+      "vestMonth": 3
+    },
+    "notif": {
+      "maxWindows": 1,
+      "burst": 2,
+      "audienceDaily": 2
+    },
+    "revShare": {
+      "tiers": [
+        {
+          "lv": 1,
+          "pct": 20
+        },
+        {
+          "lv": 10,
+          "pct": 23
+        },
+        {
+          "lv": 20,
+          "pct": 27
+        },
+        {
+          "lv": 25,
+          "pct": 30
+        },
+        {
+          "lv": 50,
+          "pct": 35
+        }
+      ]
+    },
+    "features": {
+      "cosmetics": false
+    }
+  },
+  "autoCfg": {},
+  "bonusLog": [],
+  "xpBank": 0,
+  "history": [],
+  "prefs": {
+    "windows": true,
+    "banners": true,
+    "focus": false
+  },
+  "profile": {
+    "refsId": "refs_u_7Q2K9X",
+    "handle": "@sample_creator",
+    "displayName": "Sample Creator",
+    "memberSince": "2026-08-14",
+    "verified": true,
+    "roles": [
+      "member",
+      "creator"
+    ],
+    "bio": "Pokemon pulls, breaks and binder tours.",
+    "reviews": 1,
+    "showRank": true,
+    "equipped": {
+      "frame": "auto",
+      "badges": []
+    }
+  },
+  "notifs": [
+    {
+      "id": "n-welcome",
+      "type": "announce",
+      "pri": "normal",
+      "title": "December Campaign is live",
+      "body": "Your link is tracking. Quick wins first: add your link to your bio, then start on your campaign requirements \u2014 they unlock your payout.",
+      "link": "quests",
+      "aud": {
+        "t": "all"
+      },
+      "sendAt": 1796991904255,
+      "createdTs": 1796991904255,
+      "sent": true,
+      "sentTs": 1796991904255,
+      "recipients": 3
+    },
+    {
+      "id": "n-deadline",
+      "type": "warning",
+      "pri": "high",
+      "title": "Campaign requirements due soon",
+      "body": "Finish your campaign requirements before Dec 31 so your payout is unlocked on time.",
+      "link": "quests",
+      "aud": {
+        "t": "unqual"
+      },
+      "sendAt": 1798452000000,
+      "createdTs": 1796995504255,
+      "sent": false
+    }
+  ],
+  "inbox": [
+    {
+      "id": "in-welcome",
+      "nid": "n-welcome",
+      "type": "announce",
+      "pri": "normal",
+      "title": "December Campaign is live",
+      "body": "Your link is tracking. Quick wins first: add your link to your bio, then start on your campaign requirements \u2014 they unlock your payout.",
+      "link": "quests",
+      "from": "REFS team",
+      "ts": 1796991904255,
+      "read": false,
+      "shown": true
+    }
+  ],
+  "chat": [],
+  "kb": [],
+  "unanswered": [],
+  "role": "affiliate",
+  "funnel": {
+    "cap": 312,
+    "li": 140,
+    "lo": 14,
+    "hi": 8
+  },
+  "rewards": [
+    {
+      "id": "r-swag",
+      "name": "REFS swag pack",
+      "desc": "A REFS creator swag pack, shipped to you.",
+      "kind": "physical",
+      "req": {
+        "t": "rank",
+        "v": "D"
+      },
+      "stock": null,
+      "active": true
+    },
+    {
+      "id": "r-sealed100",
+      "name": "$100 in sealed product",
+      "desc": "$100 of sealed product of your choice \u2014 split it across boxes, ETBs or packs.",
+      "kind": "physical",
+      "req": {
+        "t": "rank",
+        "v": "C"
+      },
+      "stock": null,
+      "active": true
+    },
+    {
+      "id": "r-sealed200",
+      "name": "$200 in sealed product",
+      "desc": "$200 of sealed product of your choice \u2014 split it however you want.",
+      "kind": "physical",
+      "req": {
+        "t": "rank",
+        "v": "B"
+      },
+      "stock": null,
+      "active": true
+    },
+    {
+      "id": "r-camera",
+      "name": "DJI Osmo Pocket 3 camera",
+      "desc": "A DJI Osmo Pocket 3 pocket camera for your content, shipped to you. If it\u2019s out of stock you get an equal creator camera.",
+      "kind": "physical",
+      "req": {
+        "t": "rank",
+        "v": "A"
+      },
+      "stock": null,
+      "active": true
+    },
+    {
+      "id": "r-gear1000",
+      "name": "$1,000 in creator gear",
+      "desc": "$1,000 of gear for your setup, your pick \u2014 camera, mic, lights. The team orders it for you.",
+      "kind": "physical",
+      "req": {
+        "t": "rank",
+        "v": "S"
+      },
+      "stock": null,
+      "active": true
+    }
+  ],
+  "claims": [],
+  "quests": [
+    {
+      "id": "q-bio",
+      "kind": "starter",
+      "cat": "side",
+      "assign": "all",
+      "title": "Add your link to your bio",
+      "desc": "Put your REFS link in your Instagram / TikTok bio or your Linktree so it\u2019s always one tap away.",
+      "xp": 150,
+      "proof": true,
+      "steps": [
+        "Copy your link from Link & code",
+        "Add it to your bio or Linktree",
+        "Paste your profile or Linktree URL as proof"
+      ],
+      "done": [
+        true,
+        true,
+        true
+      ],
+      "status": "submitted",
+      "sub": {
+        "url": "https://linktr.ee/sample_creator",
+        "note": "added as the top link",
+        "ts": 1796977504256
+      }
+    },
+    {
+      "id": "q-videos",
+      "kind": "baseline",
+      "cat": "main",
+      "boss": true,
+      "assign": "all",
+      "title": "Post 12 videos this campaign",
+      "desc": "Twelve videos during the campaign that push your link or code \u2014 pulls, breaks, binder tours, whatever you already make. Add each link as you post it.",
+      "xp": 1000,
+      "proof": true,
+      "steps": [
+        "Video 1 with your link or code",
+        "Video 2 with your link or code",
+        "Video 3 with your link or code",
+        "Video 4 with your link or code",
+        "Video 5 with your link or code",
+        "Video 6 with your link or code",
+        "Video 7 with your link or code",
+        "Video 8 with your link or code",
+        "Video 9 with your link or code",
+        "Video 10 with your link or code",
+        "Video 11 with your link or code",
+        "Video 12 with your link or code"
+      ],
+      "done": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "linkEach": true,
+      "links": [
+        "https://www.tiktok.com/@sample_creator/video/1",
+        "https://www.tiktok.com/@sample_creator/video/2",
+        "https://www.tiktok.com/@sample_creator/video/3",
+        "https://www.tiktok.com/@sample_creator/video/4",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "status": "active"
+    },
+    {
+      "id": "q-announce",
+      "kind": "baseline",
+      "custom": true,
+      "cat": "main",
+      "assign": "all",
+      "title": "Share the campaign post",
+      "desc": "Repost this campaign\u2019s REFS post to your feed or story with your link on it.",
+      "xp": 150,
+      "proof": true,
+      "steps": [
+        "Repost the campaign post",
+        "Add your link or code"
+      ],
+      "done": [
+        false,
+        false
+      ],
+      "status": "available"
+    },
+    {
+      "id": "q-howto",
+      "kind": "bonus",
+      "custom": true,
+      "cat": "side",
+      "assign": "all",
+      "title": "Show how you use REFS",
+      "desc": "Post one video walking through something real you do on REFS \u2014 logging a pull, checking a vendor, your profile.",
+      "xp": 200,
+      "cashBy": {
+        "D": 5,
+        "C": 15,
+        "B": 50,
+        "A": 100,
+        "S": 200
+      },
+      "proof": true,
+      "steps": [
+        "Film the walkthrough",
+        "Post it with your link or code"
+      ],
+      "done": [
+        false,
+        false
+      ],
+      "status": "available"
+    },
+    {
+      "id": "q-collab",
+      "kind": "bonus",
+      "custom": true,
+      "cat": "side",
+      "assign": "all",
+      "minRank": "C",
+      "title": "Collab video with REFS",
+      "desc": "Film a collab with the REFS team for our channels. Open to C-rank creators and up.",
+      "xp": 300,
+      "bonus": 25,
+      "proof": true,
+      "prize": {
+        "text": "$25 in sealed product"
+      },
+      "steps": [
+        "Pitch your idea to the team",
+        "Film the collab",
+        "Post it with your link or code"
+      ],
+      "done": [
+        false,
+        false,
+        false
+      ],
+      "status": "available"
+    },
+    {
+      "id": "q-ff",
+      "kind": "bonus",
+      "cat": "side",
+      "title": "Best pull of the campaign",
+      "desc": "Post your best pull of the campaign with your link sticker. Five spots \u2014 first come, first served.",
+      "xp": 100,
+      "proof": true,
+      "slots": 5,
+      "takers": [
+        {
+          "cid": "x-a",
+          "ts": 1796977504256
+        },
+        {
+          "cid": "x-b",
+          "ts": 1796984704256
+        },
+        {
+          "cid": "c2",
+          "ts": 1796993704256
+        }
+      ],
+      "prize": {
+        "text": "Featured on REFS socials"
+      },
+      "assign": "all",
+      "steps": [
+        "Post your best pull",
+        "Add your link sticker",
+        "Tag REFS in the post"
+      ],
+      "done": [
+        false,
+        false,
+        false
+      ],
+      "status": "available"
+    }
+  ],
+  "daily": {
+    "2026-12-10": [
+      "d1",
+      "d2"
+    ],
+    "2026-12-09": [
+      "d1"
+    ]
+  },
+  "unlocked": {
+    "first-signup": 1796995504292,
+    "signal": 1796995504292,
+    "first-paid": 1796995504292,
+    "ten": 1796995504292
+  },
+  "lastLevel": 7,
+  "copied": false,
+  "docs": {},
+  "stripe": false,
+  "creators": [
+    {
+      "id": "self",
+      "name": "@sample_creator",
+      "platform": "Instagram",
+      "focus": "Pokemon",
+      "status": "active",
+      "code": "SAMPLE10",
+      "self": true,
+      "color": "blue-bg"
+    },
+    {
+      "id": "c2",
+      "name": "@example_ripper",
+      "platform": "TikTok",
+      "focus": "One Piece",
+      "status": "active",
+      "code": "EXAMPLERIP10",
+      "req": 2,
+      "cap": 88,
+      "li": 40,
+      "lo": 3,
+      "hi": 1,
+      "color": "gold-bg"
+    },
+    {
+      "id": "c3",
+      "name": "@example_breaks",
+      "platform": "Whatnot",
+      "focus": "Pokemon",
+      "status": "paused",
+      "code": "EXAMPLEBRE10",
+      "cap": 0,
+      "li": 0,
+      "lo": 0,
+      "hi": 0,
+      "color": "purple-bg"
+    }
+  ],
+  "lastRl": 7,
+  "progSnap": {
+    "_cid": "cmp-2026-12-01",
+    "camp": "campaign\u0001December Campaign, dec 1 to dec 31",
+    "camp.state": "December Campaign\u0001live",
+    "pay": "payout dates\u0001dec 31, jan 30",
+    "hold": "refund hold\u000130 days",
+    "bmin": "quest cash bonuses\u0001pay once a creator has 1 retained user",
+    "m1": "month 1 commission\u000150% after the hold, the rest when the user reaches month 3",
+    "xp": "XP values\u00012 per sign-up, 50 per paid user",
+    "rank.D": "D-rank\u0001level 5 + 1 retained user, 20% rev share, prize: REFS swag pack",
+    "rank.C": "C-rank\u0001level 10 + 10 retained users, 23% rev share, prize: $100 in sealed product",
+    "rank.B": "B-rank\u0001level 20 + 40 retained users, 27% rev share, prize: $200 in sealed product",
+    "rank.A": "A-rank\u0001level 25 + 100 retained users, 30% rev share, prize: DJI Osmo Pocket 3 camera",
+    "rank.S": "S-rank\u0001level 50 + 500 retained users, 35% rev share, prize: $1,000 in creator gear",
+    "quest.q-bio": "starter step \"Add your link to your bio\"\u0001+150 XP",
+    "quest.q-videos": "campaign requirement \"Post 12 videos this campaign\"\u0001+1000 XP, 12 links",
+    "quest.q-announce": "campaign requirement \"Share the campaign post\"\u0001+150 XP",
+    "quest.q-howto": "bonus quest \"Show how you use REFS\"\u0001+200 XP, cash by rank (D $5, C $15, B $50, A $100, S $200)",
+    "quest.q-collab": "bonus quest \"Collab video with REFS\"\u0001+300 XP, +$25 cash, prize: $25 in sealed product, C-rank and up",
+    "quest.q-ff": "bonus quest \"Best pull of the campaign\"\u0001+100 XP, prize: Featured on REFS socials, 5 spots"
+  }
+}

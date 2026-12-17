@@ -1,0 +1,80 @@
+[
+  {
+    "rank": "E",
+    "cash": [
+      0,
+      0
+    ],
+    "xp": [
+      100,
+      300
+    ],
+    "fill": 0,
+    "prize": "shout-out or feature"
+  },
+  {
+    "rank": "D",
+    "cash": [
+      0,
+      10
+    ],
+    "xp": [
+      100,
+      300
+    ],
+    "fill": 5,
+    "prize": "REFS swag item"
+  },
+  {
+    "rank": "C",
+    "cash": [
+      10,
+      25
+    ],
+    "xp": [
+      150,
+      400
+    ],
+    "fill": 15,
+    "prize": "$25 to $50 sealed product"
+  },
+  {
+    "rank": "B",
+    "cash": [
+      25,
+      75
+    ],
+    "xp": [
+      250,
+      600
+    ],
+    "fill": 50,
+    "prize": "$50 to $100 sealed product"
+  },
+  {
+    "rank": "A",
+    "cash": [
+      75,
+      150
+    ],
+    "xp": [
+      400,
+      800
+    ],
+    "fill": 100,
+    "prize": "creator accessory, about $150"
+  },
+  {
+    "rank": "S",
+    "cash": [
+      150,
+      300
+    ],
+    "xp": [
+      500,
+      1000
+    ],
+    "fill": 200,
+    "prize": "custom, about $300"
+  }
+]
