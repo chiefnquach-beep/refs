@@ -19,9 +19,9 @@ Use these words with exactly these meanings, in code and on screen.
 | Referred user | A REFS user credited to one creator. Set once, at sign-up (file 1). |
 | Sign-up | A referred user whose account has been created and verified. |
 | Off waitlist | A referred user who has been let into the product. |
-| Paid user | A referred user with at least one successful monthly payment that was not refunded. |
-| Retained user | A referred user with at least two successful monthly payments, neither refunded. |
-| Month N | The Nth successful monthly payment by one referred user. Month 1 is their first payment. |
+| Paid user | A referred user with at least one month paid for and not refunded. |
+| Retained user | A referred user with at least two months paid for, neither refunded. |
+| Month N | The Nth month one referred user has paid for. Month 1 is their first. On a monthly plan each payment is a month. On an annual plan the payment is split into 12 monthly instalments, and each instalment is a month when it comes due (file 2, Rule 16). |
 | XP | Points a creator earns for sign-ups, paid users, approved quests and achievements. |
 | Level | A number worked out from XP alone. Total XP to reach level L is `curve × L × (L − 1)`, with curve = 50. |
 | Rank | E, D, C, B, A or S. A rank needs both a level and a number of retained users. |
@@ -114,7 +114,7 @@ Systems talk to each other through these events. Use whatever REFS already uses 
 |---|---|---|
 | Referred user signed up | 1 | Creator gains sign-up XP. Sign-up count rises. |
 | Referred user off waitlist | 1 | Creator gains off-waitlist XP (0 by default). |
-| Referred user made payment N | 2 | Ledger rows created. N = 1: paid count rises, paid-user XP. N = 2: retained count rises. |
+| Referred user made payment N, or annual instalment N came due | 2 | Ledger rows created. N = 1: paid count rises, paid-user XP. N = 2: retained count rises. |
 | Payment refunded or disputed | 2 | Reversal rows. Paid or retained count may fall. |
 | Creator's level, rank level or rank changed | 2 | Rank-up notice, prize unlocks, rank-gated quests open, rev share changes for future payments, public profile updates (file 6). |
 | Creator qualified for a campaign | The dashboard (build spec 4.3) | Locked money becomes payable on that campaign's dates (file 3). |

@@ -64,4 +64,7 @@ Section 9.2 of the spec has the full list.
 2. **Retained user** means a referred user with at least two payments. One payment and a cancel does not count toward rank.
 3. **Month 1 commission is split.** Half is paid after the refund hold. The other half is paid when that user reaches month 3, and is dropped if they cancel first.
 4. **Requirements gate every payout.** Until a creator has finished the campaign requirements, commissions and quest cash are held, not lost. They pay on the first payout date after the creator qualifies.
-5. **A payment belongs to the campaign it was made in**, and uses that campaign's payout dates. Section 4.4 of the spec is the exact order.
+5. **A payment belongs to the campaign it was made in**, and pays on the earliest payout date the creator has qualified for, in that campaign or a later one. Section 4.4 of the spec and `build/03-stripe-payouts.md` have the exact rule.
+6. **Annual plans are spread across the year.** One annual payment is treated as 12 monthly instalments, and each earns like a monthly payment. See `build/02-billing-data.md`, Rule 16.
+
+The prototype still shows an older payout rule and has no annual plans. `AGENTS.md` lists where it differs.

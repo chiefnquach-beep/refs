@@ -18,11 +18,11 @@ Out of scope: charging users (REFS billing does that already), deciding which pa
 
 ## Where the events come from
 
-Use the subscription billing REFS already runs. These instructions assume it can tell you about four things. With Stripe Billing the usual event names are in brackets; confirm them against the integration that exists.
+Use the subscription billing REFS already runs. These instructions assume it can tell you about four things, for monthly and annual plans alike. With Stripe Billing the usual event names are in brackets; confirm them against the integration that exists.
 
 | What happened | Typical event |
 |---|---|
-| A monthly subscription payment succeeded | `invoice.paid` |
+| A subscription payment succeeded, monthly or annual | `invoice.paid` |
 | A payment was refunded, fully or partly | `charge.refunded` |
 | A card dispute was opened, then won or lost | `charge.dispute.created`, `charge.dispute.closed` |
 | A subscription ended | `customer.subscription.deleted` |
@@ -40,8 +40,10 @@ Ignore every event for a user who has no active referral.
 | paid at | |
 | amount paid | Cents. After discount, before sales tax. |
 | plan | $9.99 or $19.99 plan at the time. |
+| billing period | `monthly` or `annual`. |
 | month number | Set once when the payment is recorded (Rule 1). Never renumbered. |
-| counts as a month | False for a mid-cycle charge such as an upgrade top-up (Rule 9). |
+| counts as a month | False for a mid-cycle charge such as an upgrade top-up (Rule 9), and for an annual payment itself (its instalments count instead, Rule 16). |
+| from instalment | For an instalment, the annual payment it belongs to and its number, 1 to 12. |
 | refunded amount, refunded at | Empty unless refunded. |
 
 **Ledger row.** One line of a creator's earnings. Immutable.
@@ -61,6 +63,17 @@ Ignore every event for a user who has no active referral.
 | reverses | For a reversal, the row it cancels. |
 | reason, created by | Required for adjustments. |
 | payout | Empty until a payout that includes the row is sent (file 3). |
+
+**Annual instalment.** Twelve per annual payment, created when the annual payment is recorded.
+
+| Field | Notes |
+|---|---|
+| annual payment | The referred payment for the whole year. |
+| number | 1 to 12. |
+| amount | Cents. See Rule 16. |
+| due on | The annual payment date for number 1. The same day of the month, 1 to 11 months later, for numbers 2 to 12. If that day does not exist in a month, the last day of that month. |
+| status | `scheduled`, `processed`, `cancelled`. |
+| processed as | The referred payment created for it when it came due. |
 
 **Month-1 remainder.** Stored on the `month1_first` row or beside it: the cents still owed, the vest month in force when it was created, and whether it has been paid, or lost.
 
@@ -93,6 +106,14 @@ Ignore every event for a user who has no active referral.
 13. **Quest cash.** When a quest carrying cash is approved, create a `quest_cash` row dated that day with no hold, for the campaign running at approval. The amount is the quest's flat cash, or for per-rank cash the amount set for the creator's rank at approval, or for the nearest lower rank that has one. A creator below the lowest rank with an amount gets no row. The row is held, not lost, until the creator's retained count reaches the "retained users before quest cash pays" setting.
 14. **Void and reassigned referrals (file 1).** Void: reverse every row that came from that user, paid or not. Reassigned: reverse the first creator's unpaid rows and create matching rows for the second creator with the original dates; rows already paid stay, and the team settles the difference with an adjustment if they choose to.
 15. **Adjustments.** A team member with the payouts permission can add a positive or negative `adjustment` row with a reason. Nothing else lets a person change a balance.
+16. **Annual plans are spread across the year.** An annual payment creates no ledger rows of its own. Instead:
+    - It is split into 12 instalments. Each is the annual amount divided by 12, rounded down to the cent. The cents left over are added to instalment 1, so the 12 always add up to the amount paid.
+    - Instalment 1 comes due on the payment date. The rest come due on the dates in the data table above.
+    - A daily job processes every instalment that has come due: it creates a referred payment dated the due date, for the instalment's amount, that counts as a month, with the billing reference of the annual payment plus the instalment number. That payment then goes through Rules 1 to 13 exactly like a monthly payment made that day: its month number, the month-1 split, the rate in force that day, the normal hold, the paid and retained counts, and the earning window.
+    - Turning off renewal does not stop instalments. The user has paid for the year, so the subscription counts as running until the last instalment has come due. Rule 6 applies only once the paid year is over.
+    - Full refund or dispute of the annual payment: every instalment not yet processed is cancelled, and every commission row from the processed ones, including the second part of month 1, is reversed by Rule 7.
+    - Partial refund: cancel instalments not yet processed, latest first, until the cancelled amount covers the refund. If the refund is more than what was still scheduled, reverse the rest from processed instalments, newest first, by Rule 7.
+    - A user who moves from monthly to annual carries on their month count. Instalments past month number 12 earn nothing.
 
 ## What the creator sees
 
@@ -167,6 +188,20 @@ Rows: +$4.50 on the payment date, −$4.50 on the refund date. Net $0. The paid 
 
 A creator is at 20 percent on Feb 10 when a user pays $17.99 for month 2: the row is $3.60. The creator reaches C-rank (23 percent) on Feb 20. The same user's month 3 payment on Mar 10 earns $4.14. The February row stays $3.60.
 
+**E. One user on an annual plan.** The price here is only for the example: $179.90 for the year. Creator is at 23 percent throughout.
+
+$179.90 ÷ 12 is $14.99 with 2 cents left over, so instalment 1 is $15.01 and instalments 2 to 12 are $14.99.
+
+| Date | Event | Row | Amount | Clears |
+|---|---|---|---|---|
+| Jan 5 | Annual payment, instalment 1 | `month1_first` | $7.51 | Feb 4 |
+| Feb 5 | Instalment 2 | `month_n`, month 2, 23% | $3.45 | Mar 7 |
+| Mar 5 | Instalment 3 | `month_n`, month 3, 23% | $3.45 | Apr 4 |
+| Mar 5 | Instalment 3 | `month1_rest` | $7.50 | Mar 5 |
+| Apr 5 to Dec 5 | Instalments 4 to 12 | `month_n`, 23% | $3.45 each | 30 days after each |
+
+The user becomes a paid user on Jan 5 and a retained user on Feb 5, not on the day the year was paid for. Over the year the creator earns $15.01 + 11 × $3.45 = $52.96. A full refund on Apr 20 cancels instalments 5 to 12 and reverses the rows from instalments 1 to 4, including the $7.50.
+
 **Commission on one payment, by plan and rate.**
 
 | Rate | On $8.99 | On $17.99 |
@@ -187,7 +222,9 @@ A creator is at 20 percent on Feb 10 when a user pays $17.99 for month 2: the ro
 - The third payment is refunded after the second part of month 1 was created: reverse the month 3 row. The second part stays, because the user did reach month 3.
 - The settings for the split change in February: January's month-1 payments keep the split they were recorded with.
 - A referred user moves from the $9.99 plan to the $19.99 plan: each payment earns on what was paid that month.
-- A payment that is not monthly (an annual plan, a one-off purchase): record it, create no commission row, and do not count it as a month.
+- A one-off payment that is not a subscription: record it, create no commission row, and do not count it as a month.
+- An annual user who turns off renewal in month 4: instalments 5 to 12 still come due and earn as normal. Nothing is earned on a second year because of the earning window.
+- An annual payment's refund event arrives before instalment 1 has been processed: cancel all 12. Nothing was earned.
 - A creator prestiges: counters for rank restart, rows and money are untouched, and their rate cannot fall below the floor.
 - A creator is removed from the program: stop creating commission rows from the removal date. Rows already earned follow the normal payout rules.
 
@@ -225,6 +262,11 @@ A creator is at 20 percent on Feb 10 when a user pays $17.99 for month 2: the ro
 18. "Rebuild counters" on a creator whose stored counts were tampered with reports the difference.
 19. An event for a user with no referral creates nothing.
 20. The creator's ledger never contains a referred user's email, name or payment details.
+21. Worked example E produces exactly the instalments, rows, amounts and clear dates in its table, and the 12 instalments add up to the annual amount.
+22. An annual payment on Jan 31 has instalments due Jan 31, Feb 28 (Feb 29 in a leap year), Mar 31, Apr 30 and so on.
+23. An annual user whose renewal is turned off in month 4 still produces rows for instalments 5 to 12.
+24. A full refund of an annual payment in month 4 leaves the creator's net for that user at $0 and no instalment scheduled.
+25. Processing the same due instalment twice creates one referred payment and one set of rows.
 
 ## What the support agent needs
 
