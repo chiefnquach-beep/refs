@@ -29,6 +29,10 @@ v6 adds one system to the build package: `build/08-content-and-consent.md`. File
 - `build/00-shared-rules.md`: "eight systems", three permission rows, four settings, two events, one inbox message, one line in "What done looks like".
 - `README.md`: the system count and list. `VERSIONS.md`: the v6 entry.
 
+## Stripe is part of this rework
+
+Stripe Connect set-up, test keys, and W-8/W-9 collection through Stripe are the dev team's to do, as part of this dashboard rework. File 03 has the rules. Work in test mode until the team switches the keys (AGENTS rule 9).
+
 ## What you need from REFS before 08 goes live
 
 - The creator terms text. 08 builds how terms are shown and accepted; REFS writes them.
