@@ -23,7 +23,7 @@ Build 1, 2 and 3 in that order. 4 then 5. 6 and 7 stand alone and can be done at
 
 ## How this fits with the dashboard
 
-The dashboard itself (quests, campaigns, requirements, rewards, broadcasts, the support agent) is specified separately, in `docs/REFS Creator HUD v5 Build Spec.docx`, the prototype and its 198 checks. These eight files cover what sits underneath it and beside it: where its numbers come from, how money leaves, how prizes reach people, and what shows on the rest of REFS.
+The dashboard itself (quests, campaigns, requirements, rewards, broadcasts, the support agent) is specified separately, in `docs/REFS Creator HUD v5 Build Spec.docx`, the prototype and its 200 checks. These eight files cover what sits underneath it and beside it: where its numbers come from, how money leaves, how prizes reach people, and what shows on the rest of REFS.
 
 If the dashboard is not yet built in the REFS codebase, build it in the order the build spec suggests (its section 11) and slot these files in as follows.
 
@@ -79,7 +79,7 @@ Three rules were settled after the prototype was built, and file 08 adds behavio
 | Video submissions | 12 links on the quest submission, no format or platform | A post per link with format, platform and repost choice (file 08) |
 | Terms and opt-ins | Not modelled | Versioned terms, consent prompt, opt-ins and consent records (file 08) |
 
-All 198 prototype checks pass under both payout rules, because none of them tests a creator who qualified for two campaigns in a row. Use the worked examples in file 03 to test that case.
+All 200 prototype checks pass under both payout rules, because none of them tests a creator who qualified for two campaigns in a row. Use the worked examples in file 03 to test that case.
 
 ## What to hand back after each system
 
@@ -102,7 +102,7 @@ A short report with four parts:
 | `config/default-config.json` | Every existing program setting at its default. |
 | `config/quest-guide.json` | Suggested quest cash and XP by rank. |
 | `config/sample-state.json` | The prototype's full state on first load, for the shape of each object. |
-| `tests/v5_regression.test.js` | 198 end-to-end checks that pass against the prototype. |
+| `tests/v5_regression.test.js` | 200 end-to-end checks that pass against the prototype. |
 | `README.md` | How to open the prototype and run the checks. |
 | `CHANGES-v6.md` | What v6 changed and why. |
 

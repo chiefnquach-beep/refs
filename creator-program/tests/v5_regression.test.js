@@ -326,6 +326,15 @@ let fails=0; const ok=(name,cond,info='')=>{ if(!cond) fails++; console.log((con
 
   // a payout date that passes before the creator qualifies pays nothing; the money waits for the first date after
   const setC = async patch => { await p.evaluate(([K,patch])=>{ const s=JSON.parse(localStorage.getItem(K)); Object.assign(s.cfg.campaign, patch); if (patch.qualTs===null) delete s.cfg.campaign.qualTs; localStorage.setItem(K, JSON.stringify(s)); }, [K, patch]); await p.reload(); await p.waitForTimeout(1300); await go('earnings'); return money(); };
+  // a new campaign can pay on the same day as an earlier campaign the creator qualified for: that day holds two payouts, and only the new campaign's is locked
+  await setC({start:plus(-20), end:plus(10), payouts:[plus(10)], past:[{id:'cmp-shared', name:'Shared Campaign', start:plus(-50), end:plus(-21), payouts:[plus(10)], q:plus(-30)}], holdDays:14, qualTs:null});
+  ok('same payout day: earnings strip shows both payouts', (await p.$$('#po-strip .strip-step')).length===2 && /Shared Campaign/.test(await inner('#po-strip')), await inner('#po-strip'));
+  await go('hud');
+  { const day = (d => ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'][+d.slice(5,7)-1]+' '+(+d.slice(8)))(plus(10));
+    const cp = await p.$$eval('#page-hud .cp-p', e=>e.map(x=>({lock:x.classList.contains('locked'), t:x.innerText.replace(/\s+/g,' ')})));
+    const free = cp.find(x=>!x.lock), amt = free ? +((free.t.match(/\$([\d,.]+)/)||[0,'0'])[1].replace(/,/g,'')) : 0;
+    ok('same payout day: earlier campaign\u2019s payout unlocked with its money, new campaign\u2019s locked', cp.length===2 && cp.filter(x=>x.lock).length===1 && cp.every(x=>x.t.includes(day)) && amt>0, JSON.stringify(cp)); }
+  await go('earnings');
   M = await setC({start:plus(-20), end:plus(10), payouts:[plus(-1), plus(10)], past:[], holdDays:14, qualTs:null});
   ok('missed payout date: nothing paid, nothing lost', M[M.length-1]===0 && Math.abs(M[0]-M[1]-M[2])<0.011 && Math.abs(M[2]-(M[3]+(M.length>7?M[6]:0)))<0.011 && /locked/.test(await inner('#po-strip')), M.join(', '));
   M = await setC({qualTs:Date.now()-5*864e5});

@@ -1,0 +1,27 @@
+# Runs scripts/check.sh on every pull request and push to main, with the 200 Playwright checks included (FULL=1).
+# No condition on the job (a skipped job counts as passed) and no secrets. Require the "check" job by name in the branch rules.
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Checks, including the Creator HUD regression
+        run: FULL=1 bash scripts/check.sh
+      - name: Keep screenshots when it fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hud-screens
+          path: creator-program/tests/screens/
+          if-no-files-found: ignore

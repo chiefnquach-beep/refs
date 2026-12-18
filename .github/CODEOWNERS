@@ -1,0 +1,9 @@
+# Files that decide what passes, and the risky paths. A change to any of them needs the owner's review
+# once the branch rules require code owner review. Replace the owner if the repo gets a team.
+/.github/ @chiefnquach-beep
+/.claude/ @chiefnquach-beep
+/scripts/check.sh @chiefnquach-beep
+/REVIEW.md @chiefnquach-beep
+/CLAUDE.md @chiefnquach-beep
+/creator-program/tests/ @chiefnquach-beep
+/creator-program/build/00-shared-rules.md @chiefnquach-beep

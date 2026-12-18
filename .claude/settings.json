@@ -13,7 +13,9 @@
       "Bash(git fetch*)",
       "Bash(git pull*)",
       "Bash(node creator-program/tests/v5_regression.test.js*)",
-      "Bash(node tests/v5_regression.test.js*)"
+      "Bash(node tests/v5_regression.test.js*)",
+      "Bash(bash scripts/check.sh*)",
+      "Bash(FULL=1 bash scripts/check.sh*)"
     ],
     "ask": [
       "Bash(git push*)",
@@ -38,7 +40,36 @@
       "Bash(git * push -uf*)",
       "Bash(git * push -fu*)",
       "Bash(git * push * -uf*)",
-      "Bash(git * push * -fu*)"
+      "Bash(git * push * -fu*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Bash(git * --hard*)",
+      "Bash(git checkout -- *)",
+      "Bash(git checkout . *)",
+      "Bash(git checkout .)",
+      "Bash(git restore *)",
+      "Bash(git clean *)",
+      "Bash(git stash drop*)",
+      "Bash(git stash clear*)",
+      "Bash(git branch -D *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh api *merge*)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/settings*.json)",
+      "Edit(/scripts/check.sh)",
+      "Edit(/tests/acceptance/**)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/on-stop.sh\""
+          }
+        ]
+      }
     ]
   }
 }
