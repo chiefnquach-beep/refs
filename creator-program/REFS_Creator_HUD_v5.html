@@ -1433,9 +1433,10 @@ const addDays = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return 
 function computeDT(cfg){
   const C = cfg.campaign, s = pd(C.start), e = pd(C.end);
   /* own = this campaign's payout dates. carry = payout dates of earlier campaigns the creator qualified for (C.past): money earned in a
-     campaign pays on that campaign's dates under that campaign's qualification, whatever has started since.
+     campaign pays on that campaign's dates under that campaign's qualification, whatever has started since. A carried date stays in carry
+     even when this campaign pays on the same day: that day then has two payouts, the earlier campaign's (unlocked) and this one's.
      all = every date money can land on; payouts = the ones worth showing (own + carried dates still to come). */
-  const today = dkey(new Date()), own = (C.payouts || []).slice().sort(), carry = (C.past || []).flatMap(p => p.payouts.filter(d => p.q && p.q <= d && !own.includes(d)).map(d => ({d, from:p.name})));
+  const today = dkey(new Date()), own = (C.payouts || []).slice().sort(), carry = (C.past || []).flatMap(p => p.payouts.filter(d => p.q && p.q <= d).map(d => ({d, from:p.name, id:p.id || p.name})));
   const all = [...new Set([...carry.map(c => c.d), ...own])].sort(), payouts = all.filter(p => own.includes(p) || p >= today);
   const list = a => a.map(x => md(x, true)).join(', ').replace(/, ([^,]*)$/, ' and $1');
   const range = (s.getMonth() === e.getMonth() && s.getFullYear() === e.getFullYear()) ? `${MONS[s.getMonth()]} ${s.getDate()}–${e.getDate()}` : `${md(C.start)} – ${md(C.end)}`;
@@ -2139,11 +2140,11 @@ function ledger(){
      to come accept it either way (shown locked until they qualify). none left: it waits for the next campaign. */
   const C = S.cfg.campaign, hold = C.holdDays, camps = [...(C.past || []), {id:C.id, cur:true, end:'9999-12-31', payouts:DT.own, q:qualDay()}];
   const payoutFor = (day, clear, cmp) => { let k = cmp ? camps.findIndex(c => c.id === cmp) : -1; if (k < 0) k = camps.findIndex(c => c.end >= day);
-    for (; k < camps.length; k++) { const c = camps[k], d = c.payouts.find(p => p >= clear && ((c.cur && p >= today) || (c.q && c.q <= p))); if (d) return d; }
-    return null; };
+    for (; k < camps.length; k++) { const c = camps[k], d = c.payouts.find(p => p >= clear && ((c.cur && p >= today) || (c.q && c.q <= p))); if (d) return {d, pk:c.cur ? 'cur' : (c.id || c.name)}; }
+    return null; }; /* pk = whose payout it is: 'cur' for this campaign, else the earlier campaign's id */
   const add = (age, u, t, amt, kind) => { const d = new Date(t0); d.setDate(d.getDate() - age); const c = new Date(d); c.setDate(c.getDate() + (kind === 'pay' ? hold : 0));
-    const clear = dkey(c), held = kind === 'pay' && clear > today;
-    rows.push({ts:d.getTime(), day:dkey(d), d:md(dkey(d), true), u, t, a:Math.round(amt*100)/100, kind, s:kind === 'claw' ? 'clawback' : held ? 'hold' : 'scheduled', clear, payout:payoutFor(dkey(d), clear) || (kind === 'claw' ? DT.next : null)}); }; /* a refund comes off the same payout its campaign's money is in */
+    const clear = dkey(c), held = kind === 'pay' && clear > today, pf = payoutFor(dkey(d), clear);
+    rows.push({ts:d.getTime(), day:dkey(d), d:md(dkey(d), true), u, t, a:Math.round(amt*100)/100, kind, s:kind === 'claw' ? 'clawback' : held ? 'hold' : 'scheduled', clear, payout:pf ? pf.d : kind === 'claw' ? DT.next : null, pk:pf ? pf.pk : null}); }; /* a refund comes off the same payout its campaign's money is in */
   const co = cohort(), up = m1Up(), vm = vestM(), vestAge = (vm - 1) * 30, pending = [], lapsed = [];
   co.forEach(u => { const net = (u.hi ? HI.net : LO.net) * f, who = nm(u.i);
     add(u.age, who, up < 1 ? `month 1 \u00b7 first ${Math.round(up * 100)}%` : 'month 1 \u00b7 100%', net * up, 'pay');
@@ -2156,7 +2157,7 @@ function ledger(){
   });
   /* quest cash is held, not lost, until the creator has the paid users the program asks for (S.cfg.bonusMinPaid) */
   const bHeld = co.filter(u => u.pays >= 2).length < bonusMin();
-  (S.bonusLog || []).forEach(b => { const d = dkey(new Date(b.ts)); rows.push({ts:b.ts, day:d, d:md(d, true), u:'quest bonus', t:b.title, a:Math.round(b.amt*100)/100, kind:'bonus', s:bHeld ? 'bhold' : 'scheduled', clear:d, payout:bHeld ? null : payoutFor(d, d, b.cmp), cmp:b.cmp}); });
+  (S.bonusLog || []).forEach(b => { const d = dkey(new Date(b.ts)), pf = bHeld ? null : payoutFor(d, d, b.cmp); rows.push({ts:b.ts, day:d, d:md(d, true), u:'quest bonus', t:b.title, a:Math.round(b.amt*100)/100, kind:'bonus', s:bHeld ? 'bhold' : 'scheduled', clear:d, payout:pf ? pf.d : null, pk:pf ? pf.pk : null, cmp:b.cmp}); });
   rows.sort((a,b) => b.ts - a.ts); rows.pending = pending.sort((a,b) => a.on < b.on ? -1 : 1); rows.lapsed = lapsed;
   return rows;
 }
@@ -2166,9 +2167,14 @@ function money(){
   const next = sum(r => r.payout === DT.next), hold = sum(r => r.payout === DT.next && r.s === 'hold'), later = Math.round((earned + claw - paid - next) * 100) / 100;
   const C = S.cfg.campaign, inC = r => r.day >= C.start && r.day <= C.end;
   const campComm = sum(r => inC(r) && (r.kind === 'pay' || r.kind === 'vest')), campBonus = sum(r => r.kind === 'bonus' && (r.cmp ? r.cmp === C.id : inC(r))), campClaw = sum(r => inC(r) && r.kind === 'claw');
-  const qual = qualified(), reqN = reqQuests().length, reqD = reqDone(), locked = qual ? 0 : sum(r => r.payout && r.payout >= today && DT.own.includes(r.payout));
-  let nOwn = 0; const byPayout = DT.payouts.map(p => { const cr = DT.carry.find(c => c.d === p), own = DT.own.includes(p); if (own) nOwn++;
-    return {date:p, amt:sum(r => r.payout === p), past:p < today, locked:!qual && own && p >= today, from:cr ? cr.from : '', label:cr ? cr.from : 'payout ' + nOwn + (DT.own.length > 1 && nOwn === DT.own.length ? ' · final' : '')}; }).filter(x => !x.from || Math.abs(x.amt) >= 0.005);
+  /* a day can hold an earlier campaign's payout and this campaign's: lock and split by whose payout a row is in (pk), not by date.
+     A row with no pk (a refund with no payout of its own) goes by its date. */
+  const pkOf = r => r.pk || (DT.own.includes(r.payout) ? 'cur' : ((DT.carry.find(c => c.d === r.payout) || {}).id || 'cur'));
+  const qual = qualified(), reqN = reqQuests().length, reqD = reqDone(), locked = qual ? 0 : sum(r => r.payout && r.payout >= today && pkOf(r) === 'cur');
+  let nOwn = 0; const byPayout = DT.payouts.flatMap(p => { const out = DT.carry.filter(c => c.d === p).map(cr =>
+      ({date:p, amt:sum(r => r.payout === p && pkOf(r) === cr.id), past:p < today, locked:false, from:cr.from, label:cr.from}));
+    if (DT.own.includes(p)) { nOwn++; out.push({date:p, amt:sum(r => r.payout === p && pkOf(r) === 'cur'), past:p < today, locked:!qual && p >= today, from:'', label:'payout ' + nOwn + (DT.own.length > 1 && nOwn === DT.own.length ? ' · final' : '')}); }
+    return out; }).filter(x => !x.from || Math.abs(x.amt) >= 0.005);
   return {campComm, campBonus, camp:Math.round((campComm + campBonus + campClaw) * 100) / 100, byPayout, qual, reqN, reqD, locked, bonusHeld:sum(r => r.s === 'bhold'), vesting:Math.round(rows.pending.reduce((t, x) => t + x.a, 0) * 100) / 100, vestN:rows.pending.length, vestNext:rows.pending[0] || null, lapsed:Math.round(rows.lapsed.reduce((t, x) => t + x.a, 0) * 100) / 100, lapsedN:rows.lapsed.length, rows, earned, claw, net:Math.round((earned + claw) * 100) / 100, next, hold, cleared:Math.round((next - hold) * 100) / 100, later, paid, preview:today < S.cfg.campaign.paidOpen};
 }
 let lgF = 'all';
