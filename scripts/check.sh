@@ -1,6 +1,6 @@
 #!/bin/bash
 # scripts/check.sh: the checks that must pass before a PR (agent-harness rule 19).
-# Fast by default, so the cloud Stop hook can run it. FULL=1 adds the 198 Playwright checks (about three minutes); CI runs it that way.
+# Fast by default, so the cloud Stop hook can run it. FULL=1 adds the 200 Playwright checks (about three minutes); CI runs it that way.
 cd "$(dirname "$0")/.." || exit 1
 fails=()
 run() { local name="$1"; shift; echo "== $name"; if "$@"; then echo "PASS $name"; else echo "FAIL $name"; fails+=("$name"); fi; }
@@ -23,7 +23,7 @@ run "Stop hook parses and is executable" hook_ok
 
 if [ "$FULL" = "1" ]; then
   if [ ! -d node_modules/playwright ]; then npm i --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium; fi
-  run "Creator HUD regression (198 checks)" node creator-program/tests/v5_regression.test.js
+  run "Creator HUD regression (200 checks)" node creator-program/tests/v5_regression.test.js
 fi
 
 echo

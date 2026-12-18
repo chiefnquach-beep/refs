@@ -167,6 +167,7 @@ Compare rows 2, 3 and 5: the same payment. A creator who qualified for January a
 ## Edge cases
 
 - A creator qualifies on a payout date itself: they are in that day's batch.
+- Two campaigns pay on the same day: the creator sees two amounts on that date, one per campaign. Rows whose date is open (Rule 4) are paid in that day's batch; current-campaign rows with no open date are shown locked against it (Rule 5) and stay out of the batch.
 - A campaign is edited after it starts and a payout date moves: assignments follow the new dates. A date that already has an approved batch cannot be moved or removed.
 - A batch is approved and some transfers fail: the batch is `sent with failures`. The successful items are final.
 - A creator connects Stripe the day after a payout: their rows are catch-up in the next run of any campaign. Qualification is not tested again for rows that were already due.

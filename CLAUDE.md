@@ -5,7 +5,7 @@ refs.me BD work: the Cardstock order book, the creator affiliate program (Creato
 ## Commands
 - Before any PR: `bash scripts/check.sh` (fast: JSON, HUD script, test file, hook). Prints `CHECK: PASS` or what failed. Cloud sessions run it when they stop.
 - Everything, as CI runs it: `FULL=1 bash scripts/check.sh` (adds the HUD regression below).
-- Creator HUD checks (198 end-to-end checks, Playwright, about three minutes). Needs Node 18+, then `npm i playwright` and `npx playwright install chromium` once:
+- Creator HUD checks (200 end-to-end checks, Playwright, about three minutes). Needs Node 18+, then `npm i playwright` and `npx playwright install chromium` once:
   `node creator-program/tests/v5_regression.test.js`
   Each line prints PASS or FAIL. It exits 1 if any check failed, 0 if all passed.
 - Same checks against a deployed build: `HUD_URL=https://your-build node creator-program/tests/v5_regression.test.js`
