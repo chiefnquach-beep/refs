@@ -18,7 +18,7 @@ It also holds build instructions for the eight systems REFS needs before the pro
 | `config/default-config.json` | Every program setting at its default: campaign, XP values, rank levels, retained-user minimums, rev share, month-1 split, notification limits. |
 | `config/quest-guide.json` | Suggested quest cash, XP and prize ranges by rank. Shown to the quest builder as advice; nothing enforces it. |
 | `config/sample-state.json` | A full export of the prototype's state on first load. Use it to see the shape of every object in section 8 of the spec. |
-| `tests/v5_regression.test.js` | 198 end-to-end checks (Playwright). |
+| `tests/v5_regression.test.js` | 200 end-to-end checks (Playwright). |
 
 ## Open the prototype
 

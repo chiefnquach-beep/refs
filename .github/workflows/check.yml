@@ -1,4 +1,4 @@
-# Runs scripts/check.sh on every pull request and push to main, with the 198 Playwright checks included (FULL=1).
+# Runs scripts/check.sh on every pull request and push to main, with the 200 Playwright checks included (FULL=1).
 # No condition on the job (a skipped job counts as passed) and no secrets. Require the "check" job by name in the branch rules.
 name: Check
 on:
