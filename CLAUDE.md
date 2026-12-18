@@ -7,7 +7,7 @@ refs.me BD work: the Cardstock order book, the creator affiliate program (Creato
 - Everything, as CI runs it: `FULL=1 bash scripts/check.sh` (adds the HUD regression below).
 - Creator HUD checks (198 end-to-end checks, Playwright, about three minutes). Needs Node 18+, then `npm i playwright` and `npx playwright install chromium` once:
   `node creator-program/tests/v5_regression.test.js`
-  Each line prints PASS or FAIL. The exit code is the number of failed checks.
+  Each line prints PASS or FAIL. It exits 1 if any check failed, 0 if all passed.
 - Same checks against a deployed build: `HUD_URL=https://your-build node creator-program/tests/v5_regression.test.js`
 
 ## Done means proven
@@ -22,7 +22,7 @@ refs.me BD work: the Cardstock order book, the creator affiliate program (Creato
 - Writing is in chief's tone: plain statements of what things are and do, no pitch language aimed at the team, no fluff, no mention of pull requests or build mechanics in documents. Internal one-pagers carry no sources section unless chief asks.
 - Slack is a reference only. Anything from Slack is confirmed with chief before it goes in a doc or anything outbound.
 - Demo tour: one shop a day, evening trade nights only. Budget line by line at local prices. Prizes or TCG product capped at $100 to $200 a night. The team is local to California, so no flights, hotels or rental cars.
-- The HUD, `creator-program/build/` and `team-pack/` are living outputs: one copy each, changed in place, with `VERSIONS.md` saying what changed. Call prep, one-off comparisons and drafts are one-time: drop them after use, and if the same layout is asked for again, make it a skill (harness rule 22).
+- The HUD, `creator-program/build/` and `creator-program/team-pack/` are living outputs: one copy each, changed in place, with `VERSIONS.md` saying what changed. Call prep, one-off comparisons and drafts are one-time: drop them after use, and if the same layout is asked for again, make it a skill (harness rule 22).
 - Gachas are not the #1 buyers yet. That is the goal of the GTM plan, not a current fact.
 - Hard rules are enforced in `.claude/settings.json` (deny rules), `scripts/check.sh`, CI and CODEOWNERS, not by asking here. Project threads don't load `.claude/settings.json`, so for them CI and the branch rules are what hold.
 - A rule changed mid-session reaches sessions started after it, not the running one.
