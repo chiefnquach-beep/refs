@@ -11,13 +11,13 @@ Use exactly these five headings, a few lines each:
 What changes, and for whom, in one or two sentences.
 
 ## Evidence
-What must be shown before this counts as done: for code, the verify command and its expected output; for other work, the auditor and reviewer passes, and the numbers, screenshots, sources or approvals that prove it.
+What must be shown before this counts as done: for code, `bash scripts/check.sh` and the verify command, with their expected output; for other work, the auditor and reviewer passes, and the numbers, screenshots, sources or approvals that prove it.
 
 ## Constraints
 What must not change: anything the project's CLAUDE.md marks as kept on purpose, frozen checks, live data, budgets, and anything else this work must leave alone.
 
 ## Stop
-When to stop and ask instead of continuing: a change outside the constraints, a failing check that is not this work's, any cost, anything sent outside the team, anything that can't be undone.
+When to stop and ask instead of continuing: a change outside the constraints, a failing check that is not this work's, a check that looks wrong, any cost, anything sent outside the team, anything that can't be undone.
 
 ## After
 What happens next: who reviews it (the reviewer agent, never the builder), and how it ships.
