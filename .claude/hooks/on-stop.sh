@@ -19,7 +19,7 @@ if [ ! -f scripts/check.sh ]; then
 fi
 
 # One counter and log per project and session. Claude Code passes the session id in the JSON on stdin.
-session=$(cat 2>/dev/null | sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)
+session=$(timeout 5 cat 2>/dev/null | sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)
 key=$(printf '%s|%s' "$PWD" "${session:-none}" | cksum | cut -d' ' -f1)
 dir="${CHECK_TRIES_DIR:-/tmp}"
 tries="$dir/check.tries.$key"
@@ -33,7 +33,7 @@ fi
 # Still failing after three tries, so let Claude stop
 echo try >> "$tries"
 if [ "$(wc -l < "$tries")" -gt 3 ]; then
-  rm -f "$tries"
+  rm -f "$tries" "$log"
   echo '{"systemMessage": "scripts/check.sh is still failing after three tries"}'
   exit 0
 fi
